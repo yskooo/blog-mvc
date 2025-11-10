@@ -1,0 +1,15 @@
+@model IEnumerable<BlogMvc.Models.Post>
+
+<h2>All Posts</h2>
+
+<div>
+    @foreach (var post in Model)
+    {
+        <div class="card">
+            <div class="title"><a href="/Blog/Details/@post.Id">@post.Title</a></div>
+            <div style="color:#555;">By @post.Author</div>
+            <p>@(post.Content.Length > 120 ? post.Content.Substring(0, 120) + "..." : post.Content)</p>
+            <a href="/Blog/Details/@post.Id">Read more</a>
+        </div>
+    }
+</div>
